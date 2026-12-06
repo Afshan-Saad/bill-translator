@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bill Translator by Afshan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Bill Translator <span>by Afshan</span></h1>
+    <p>Upload a K-Electric, LESCO or IESCO bill. See what it says in plain language and ask questions about it.</p>
+    <div id="status" class="status"></div>
+  </header>
+
+  <main>
+    <section class="card" id="uploadCard">
+      <h2>1. Upload a bill</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden />
+        <span>Click to choose, or drag a bill image here (PNG / JPG)</span>
+      </label>
+      <button id="readBtn" disabled>Read this bill</button>
+      <img id="preview" alt="Bill preview" hidden />
+    </section>
+
+    <section class="card" id="details" hidden>
+      <h2>2. Bill details</h2>
+      <div id="summary" class="grid"></div>
+      <div class="tables">
+        <div><h3>Charges</h3><table id="charges"></table></div>
+        <div><h3>Taxes</h3><table id="taxes"></table></div>
+      </div>
+      <h3>Usage history</h3>
+      <div id="chart" class="chart"></div>
+      <details><summary>Raw JSON (Level 1)</summary><pre id="json"></pre></details>
+    </section>
+
+    <section class="card" id="qa" hidden>
+      <h2>3. Ask a question</h2>
+      <div id="chips" class="chips"></div>
+      <form id="askForm">
+        <input id="question" placeholder="e.g. Why is my bill higher this month?" maxlength="500" />
+        <button>Ask</button>
+      </form>
+      <div id="answers"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Generate results (level1.csv &amp; level2.csv)</h2>
+      <p class="muted">Runs on the bills folder set in <code>.env</code> (default <code>data/test/bills</code>). Same as <code>npm run batch</code>.</p>
+      <button id="batchBtn">Generate CSV files</button>
+      <pre id="batchLog" hidden></pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
